@@ -145,8 +145,8 @@ Open **ticket_triage.py** and add code at each commented placeholder.
     ```
 
     For each ticket you create a fresh session, run the agent to get its classification, parse the
-    JSON, and then hand the result to `route_ticket` — the same **classify, then branch** pattern
-    you'd otherwise build node-by-node in a larger workflow.
+    JSON, and then hand the result to `route_ticket` — the **classify, then branch** pattern
+    that keeps routing logic in your own code.
 
 1. Save the file (**Ctrl+S**).
 
@@ -181,8 +181,7 @@ Open **ticket_triage.py** and add code at each commented placeholder.
     > **Tip**: Try adding a vague ticket (for example, `"It's not working"`) to `sample_tickets.json`. A low confidence score should trip the `CONFIDENCE_THRESHOLD` and route it back for more detail instead of guessing.
 
 > ✅ **Checkpoint**: You've used a single agent's **structured output** to drive **conditional
-> routing** in code — classifying each ticket and branching on category and confidence, without a
-> visual workflow designer.
+> routing** in code — classifying each ticket and branching on category and confidence.
 
 When you're finished, enter `deactivate` to exit the virtual environment.
 
