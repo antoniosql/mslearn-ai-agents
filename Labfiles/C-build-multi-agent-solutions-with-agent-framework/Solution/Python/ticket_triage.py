@@ -5,7 +5,7 @@ A single triage agent reads each Caldova support ticket and returns a structured
 classification (category + confidence). Your code then routes the ticket: low-confidence
 tickets go back for more detail, billing issues are escalated, and everything else is handled
 automatically. This shows how one agent's structured output can drive conditional routing in
-code - the same classify-then-branch pattern you would otherwise build into a larger workflow.
+code with a simple classify-then-branch pattern.
 """
 
 import asyncio
