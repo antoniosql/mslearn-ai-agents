@@ -6,6 +6,7 @@ Validates all required tools are installed for the deployment lab
 import subprocess
 import sys
 import platform
+import shutil
 from typing import Tuple, List
 
 class PrerequisiteChecker:
@@ -20,7 +21,8 @@ class PrerequisiteChecker:
                 command,
                 capture_output=True,
                 text=True,
-                timeout=10
+                errors="replace",
+                timeout=30
             )
             
             if result.returncode == 0:
@@ -46,7 +48,7 @@ class PrerequisiteChecker:
         """Check if user is logged into Azure"""
         try:
             result = subprocess.run(
-                ["az", "account", "show"],
+                [shutil.which("az") or "az", "account", "show"],
                 capture_output=True,
                 text=True,
                 timeout=10
@@ -112,7 +114,7 @@ class PrerequisiteChecker:
         # Check Azure CLI
         passed, msg = self.check_command(
             "Azure CLI",
-            ["az", "--version"]
+            [shutil.which("az") or "az", "version"]
         )
         self.results.append((passed, msg))
         if not passed:

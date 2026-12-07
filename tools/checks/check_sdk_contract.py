@@ -50,6 +50,15 @@ KWARG_CONTRACTS = [
 SKIP_DIRS = {"labenv", "venv", "__pycache__", "node_modules"}
 
 
+def lab_python_files(src: Path):
+    for folder, dirs, files in src.walk():
+        dirs[:] = [name for name in dirs if name not in SKIP_DIRS
+                   and not (folder / name / "pyvenv.cfg").is_file()]
+        for name in files:
+            if name.endswith(".py"):
+                yield folder / name
+
+
 def lab_dirs() -> list[Path]:
     root = repo_root() / "Labfiles"
     return sorted(p for p in root.iterdir() if p.is_dir() and (p / "Python").is_dir())
@@ -104,9 +113,7 @@ def collect_from_lab(lab: Path):
         if not src.is_dir():
             continue
         is_solution = base.startswith("Solution")
-        for py in sorted(src.rglob("*.py")):
-            if any(part in SKIP_DIRS for part in py.parts):
-                continue
+        for py in sorted(lab_python_files(src)):
             try:
                 tree = ast.parse(py.read_text(encoding="utf-8"))
             except SyntaxError as e:
@@ -188,7 +195,7 @@ def check() -> int:
     for base in ("Python", "Solution/Python"):
         src = lab / base
         if src.is_dir():
-            for py in src.rglob("*.py"):
+            for py in lab_python_files(src):
                 local_names.add(py.stem)
                 local_names.add(py.parent.name)
 
